@@ -1,16 +1,19 @@
-import { useState, useEffect } from "react";
+import { useState } from 'react';
 
-export default function useBejegyzesek(){
-  const [bejegyzesek, setBejegyzesek] = useState([]);
+export default function useBejegyzesek(defaultBejegyzesek) {
+  const [bejegyzesek, setBejegyzesek] = useState(defaultBejegyzesek);
 
-  useEffect(()=>{
-    setBejegyzesek([
-      { cim: 'Cim 1', hely: 'Luxemburg', leiras: 'Jou hely', kedvenc:false},
-      { cim: 'Cim 2', hely: 'Bugyi', kedvenc:false},
-      { cim: 'Cim 3', hely: 'Bács', kedvenc:false},
-    ]);
-  },[])
+  const ujBejegyzes = (cimProp, helyProp) => {
+    setBejegyzesek((b) => [...b, { cim: cimProp, hely: helyProp, kedvenc: false }]);
+  };
 
-  const ujBejegyzes = (cim,hely) => {setBejegyzesek(b=>[...b, {cim, hely, kedvenc:false}])};
+  const swapKedvenc = (index) => {
+    setBejegyzesek((b) => b.map((bej, i) => (i === index ? { ...bej, kedvenc: !bej.kedvenc } : bej)));
+  };
 
+  return {
+    bejegyzesek,
+    ujBejegyzes,
+    swapKedvenc,
+  };
 }
