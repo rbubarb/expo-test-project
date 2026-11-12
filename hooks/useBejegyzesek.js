@@ -14,16 +14,17 @@ export default function useBejegyzesek(defaultBejegyzesek) {
     setBejegyzesek((b) => b.map((bej, i) => (i === index ? { ...bej, kedvenc: !bej.kedvenc } : bej)));
   };
 
-  const szurtBejegyzesek = useMemo(() => 
-  {
-    const tempFiltered = bejegyzesek.filter((b) => b.cim.toLowerCase().includes(search.toLowerCase()) || b.hely.toLowerCase().includes(search.toLowerCase()));
+  const szurtBejegyzesek = useMemo(() => {
+    const tempFiltered = bejegyzesek.filter(
+      (b) => b.cim.toLowerCase().includes(search.toLowerCase()) || b.hely.toLowerCase().includes(search.toLowerCase()),
+    );
     switch (szures) {
       case 'all':
         return tempFiltered;
       case 'kedvenc':
         return tempFiltered.filter((b) => b.kedvenc);
       case 'nem-kedvenc':
-        return tempFiltered.filter((b) => b.kedvenc == false);
+        return tempFiltered.filter((b) => b.kedvenc === false);
       default:
         return tempFiltered;
     }
@@ -34,9 +35,9 @@ export default function useBejegyzesek(defaultBejegyzesek) {
     szurtBejegyzesek,
     ujBejegyzes,
     swapKedvenc,
-    search, 
+    search,
     setSearch,
-    szures, 
-    setSzures
+    szures,
+    setSzures,
   };
 }
