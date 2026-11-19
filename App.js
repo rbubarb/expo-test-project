@@ -96,10 +96,13 @@ const styles = StyleSheet.create({
     padding: 16,
     paddingTop: 48,
     backgroundColor: '#fff',
+    flex: 1,
   },
   stats: {
     flex: 1,
     flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
   },
   leftstat: {
     flex: 1,
@@ -117,13 +120,14 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#000',
     padding: 4,
-    borderRadius: 4,
+    borderRadius: 4
   },
   addbar: {
     borderWidth: 1,
     borderColor: '#000',
     padding: 4,
     borderRadius: 4,
+    height: 'auto'
   },
   redaddbar: {
     borderColor: '#F00',
