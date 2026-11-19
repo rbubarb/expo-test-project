@@ -7,7 +7,9 @@ export default function useBejegyzesek(defaultBejegyzesek) {
   const [szures, setSzures] = useState('all');
 
   const ujBejegyzes = (cimProp, helyProp) => {
-    setBejegyzesek((b) => [...b, { cim: cimProp, hely: helyProp, kedvenc: false }]);
+    if (cimProp != "" && helyProp != "") {
+      setBejegyzesek((b) => [...b, { cim: cimProp, hely: helyProp, kedvenc: false }]);
+    }
   };
 
   const swapKedvenc = (index) => {

@@ -1,5 +1,5 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View, TextInput, Button } from 'react-native';
+import { StyleSheet, Text, View, TextInput, Pressable } from 'react-native';
 import { useState } from 'react';
 import Bejegyzes from './components/Bejegyzes.jsx';
 import useBejegyzesek from './hooks/useBejegyzesek.js';
@@ -21,32 +21,79 @@ export default function App() {
   return (
     <View style={styles.container}>
       <Text>Keresés:</Text>
-      <TextInput value={search} onChangeText={setSearch} placeholder="Keresés..."></TextInput>
-      <Button
+      <View style={styles.searcharea}>
+        <TextInput style={styles.searchbar} value={search} onChangeText={setSearch} placeholder="Keresés..."></TextInput>
+      </View>
+      <Pressable
         onPress={() => setSzures('all')}
-        title={szures === 'all' ? `> ${szuresTitles[0]} <` : szuresTitles[0]}
-      ></Button>
-      <Button
+        style={
+          ({pressed}) => [
+            styles.button,
+            pressed && styles.buttonpressed
+          ]
+        }
+      >
+        <Text style={styles.buttontext}>{szures === 'all' ? `> ${szuresTitles[0]} <` : szuresTitles[0]}</Text>
+      </Pressable>
+      <Pressable
         onPress={() => setSzures('kedvenc')}
-        title={szures === 'kedvenc' ? `> ${szuresTitles[1]} <` : szuresTitles[1]}
-      ></Button>
-      <Button
+        style={
+          ({pressed}) => [
+            styles.button,
+            pressed && styles.buttonpressed
+          ]
+        }
+      >
+        <Text style={styles.buttontext}>{szures === 'kedvenc' ? `> ${szuresTitles[1]} <` : szuresTitles[1]}</Text>
+      </Pressable>
+      <Pressable
         onPress={() => setSzures('nem-kedvenc')}
-        title={szures === 'nem-kedvenc' ? `> ${szuresTitles[2]} <` : szuresTitles[2]}
-      ></Button>
-      <Text>
-        Bejegyzések: {bejegyzesek.length} \ Kedvenc: {kedvencSzam}
-      </Text>
-      <TextInput value={ujBejegyzesCim} onChangeText={setUjBejegyzesCim} placeholder="Cím..."></TextInput>
-      <TextInput value={ujBejegyzesHely} onChangeText={setUjBejegyzesHely} placeholder="Hely..."></TextInput>
-      <Button
-        title="Add"
+        style={
+          ({pressed}) => [
+            styles.button,
+            pressed && styles.buttonpressed
+          ]
+        }
+      >
+        <Text style={styles.buttontext}>{szures === 'nem-kedvenc' ? `> ${szuresTitles[2]} <` : szuresTitles[2]}</Text>
+      </Pressable>
+
+      <View style={styles.stats}>
+        <Text style={styles.leftstat}>
+          Bejegyzések: {bejegyzesek.length}
+        </Text>
+        <Text style={styles.rightstat}>
+          Kedvenc: {kedvencSzam}
+        </Text>
+      </View>
+      
+      <TextInput style={
+        [
+          styles.addbar,
+          (ujBejegyzesCim == "") && styles.redaddbar
+        ]
+      } value={ujBejegyzesCim} onChangeText={setUjBejegyzesCim} placeholder="Cím..."></TextInput>
+      <TextInput style={
+        [
+          styles.addbar,
+          (ujBejegyzesHely == "") && styles.redaddbar
+        ]
+      } value={ujBejegyzesHely} onChangeText={setUjBejegyzesHely} placeholder="Hely..."></TextInput>
+      <Pressable
         onPress={() => {
           ujBejegyzes(ujBejegyzesCim, ujBejegyzesHely);
           setUjBejegyzesCim('');
           setUjBejegyzesHely('');
         }}
-      ></Button>
+        style={
+          ({pressed}) => [
+            styles.button,
+            pressed && styles.buttonpressed
+          ]
+        }
+      >
+        <Text style={styles.buttontext}>Hozzáad</Text>
+      </Pressable>
       {szurtBejegyzesek.map((bej, index) => (
         <Bejegyzes
           key={index}
@@ -65,7 +112,49 @@ export default function App() {
 
 const styles = StyleSheet.create({
   container: {
-    padding: 32,
+    padding: 16,
+    paddingTop: 48,
     backgroundColor: '#fff',
   },
+  stats: {
+    flex: 1,
+    flexDirection: 'row'
+  },
+  leftstat: {
+    flex: 1,
+    textAlign: 'left'
+  },
+  rightstat: {
+    flex: 1,
+    textAlign: 'right'
+  },
+  searcharea: {
+    flex: 1
+  },
+  searchbar: {
+    flex: 1,
+    borderWidth: 1,
+    borderColor: '#000',
+    padding: 4,
+    borderRadius: 4
+  },
+  addbar: {
+    borderWidth: 1,
+    borderColor: '#000',
+    padding: 4,
+    borderRadius: 4
+  },
+  redaddbar: {
+    borderColor: '#F00',
+  },
+  button: {
+    backgroundColor: '#000',
+    padding: 8
+  },
+  buttonpressed: {
+    backgroundColor: '#666',
+  },
+  buttontext: {
+    color: '#eee'
+  }
 });
