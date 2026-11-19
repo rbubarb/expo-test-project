@@ -22,75 +22,56 @@ export default function App() {
     <View style={styles.container}>
       <Text>Keresés:</Text>
       <View style={styles.searcharea}>
-        <TextInput style={styles.searchbar} value={search} onChangeText={setSearch} placeholder="Keresés..."></TextInput>
+        <TextInput
+          style={styles.searchbar}
+          value={search}
+          onChangeText={setSearch}
+          placeholder="Keresés..."
+        ></TextInput>
       </View>
       <Pressable
         onPress={() => setSzures('all')}
-        style={
-          ({pressed}) => [
-            styles.button,
-            pressed && styles.buttonpressed
-          ]
-        }
+        style={({ pressed }) => [styles.button, pressed && styles.buttonpressed]}
       >
         <Text style={styles.buttontext}>{szures === 'all' ? `> ${szuresTitles[0]} <` : szuresTitles[0]}</Text>
       </Pressable>
       <Pressable
         onPress={() => setSzures('kedvenc')}
-        style={
-          ({pressed}) => [
-            styles.button,
-            pressed && styles.buttonpressed
-          ]
-        }
+        style={({ pressed }) => [styles.button, pressed && styles.buttonpressed]}
       >
         <Text style={styles.buttontext}>{szures === 'kedvenc' ? `> ${szuresTitles[1]} <` : szuresTitles[1]}</Text>
       </Pressable>
       <Pressable
         onPress={() => setSzures('nem-kedvenc')}
-        style={
-          ({pressed}) => [
-            styles.button,
-            pressed && styles.buttonpressed
-          ]
-        }
+        style={({ pressed }) => [styles.button, pressed && styles.buttonpressed]}
       >
         <Text style={styles.buttontext}>{szures === 'nem-kedvenc' ? `> ${szuresTitles[2]} <` : szuresTitles[2]}</Text>
       </Pressable>
 
       <View style={styles.stats}>
-        <Text style={styles.leftstat}>
-          Bejegyzések: {bejegyzesek.length}
-        </Text>
-        <Text style={styles.rightstat}>
-          Kedvenc: {kedvencSzam}
-        </Text>
+        <Text style={styles.leftstat}>Bejegyzések: {bejegyzesek.length}</Text>
+        <Text style={styles.rightstat}>Kedvenc: {kedvencSzam}</Text>
       </View>
-      
-      <TextInput style={
-        [
-          styles.addbar,
-          (ujBejegyzesCim == "") && styles.redaddbar
-        ]
-      } value={ujBejegyzesCim} onChangeText={setUjBejegyzesCim} placeholder="Cím..."></TextInput>
-      <TextInput style={
-        [
-          styles.addbar,
-          (ujBejegyzesHely == "") && styles.redaddbar
-        ]
-      } value={ujBejegyzesHely} onChangeText={setUjBejegyzesHely} placeholder="Hely..."></TextInput>
+
+      <TextInput
+        style={[styles.addbar, ujBejegyzesCim === '' && styles.redaddbar]}
+        value={ujBejegyzesCim}
+        onChangeText={setUjBejegyzesCim}
+        placeholder="Cím..."
+      ></TextInput>
+      <TextInput
+        style={[styles.addbar, ujBejegyzesHely === '' && styles.redaddbar]}
+        value={ujBejegyzesHely}
+        onChangeText={setUjBejegyzesHely}
+        placeholder="Hely..."
+      ></TextInput>
       <Pressable
         onPress={() => {
           ujBejegyzes(ujBejegyzesCim, ujBejegyzesHely);
           setUjBejegyzesCim('');
           setUjBejegyzesHely('');
         }}
-        style={
-          ({pressed}) => [
-            styles.button,
-            pressed && styles.buttonpressed
-          ]
-        }
+        style={({ pressed }) => [styles.button, pressed && styles.buttonpressed]}
       >
         <Text style={styles.buttontext}>Hozzáad</Text>
       </Pressable>
@@ -118,43 +99,43 @@ const styles = StyleSheet.create({
   },
   stats: {
     flex: 1,
-    flexDirection: 'row'
+    flexDirection: 'row',
   },
   leftstat: {
     flex: 1,
-    textAlign: 'left'
+    textAlign: 'left',
   },
   rightstat: {
     flex: 1,
-    textAlign: 'right'
+    textAlign: 'right',
   },
   searcharea: {
-    flex: 1
+    flex: 1,
   },
   searchbar: {
     flex: 1,
     borderWidth: 1,
     borderColor: '#000',
     padding: 4,
-    borderRadius: 4
+    borderRadius: 4,
   },
   addbar: {
     borderWidth: 1,
     borderColor: '#000',
     padding: 4,
-    borderRadius: 4
+    borderRadius: 4,
   },
   redaddbar: {
     borderColor: '#F00',
   },
   button: {
     backgroundColor: '#000',
-    padding: 8
+    padding: 8,
   },
   buttonpressed: {
     backgroundColor: '#666',
   },
   buttontext: {
-    color: '#eee'
-  }
+    color: '#eee',
+  },
 });
