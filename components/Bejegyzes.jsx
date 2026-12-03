@@ -1,4 +1,5 @@
 import { View, Text, Pressable, StyleSheet } from 'react-native';
+import Gomb from './Gomb';
 
 export default function Bejegyzes({ index, cim, hely, leiras, kedvenc, swapKedvenc }) {
   return (
@@ -13,14 +14,13 @@ export default function Bejegyzes({ index, cim, hely, leiras, kedvenc, swapKedve
         )}
       </Text>
 
-      <Pressable
+      <Gomb
         onPress={() => {
           swapKedvenc(index);
         }}
+        cim={'Kedvenc'}
         style={({ pressed }) => [styles.button, pressed && styles.buttonpressed]}
-      >
-        <Text style={styles.buttontext}>Kedvenc</Text>
-      </Pressable>
+      />
     </View>
   );
 }

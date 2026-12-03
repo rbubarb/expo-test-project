@@ -3,6 +3,7 @@ import { StyleSheet, Text, View, TextInput, Pressable } from 'react-native';
 import { useState } from 'react';
 import Bejegyzes from './components/Bejegyzes.jsx';
 import useBejegyzesek from './hooks/useBejegyzesek.js';
+import Gomb from './components/Gomb.js';
 
 export default function App() {
   const { bejegyzesek, szurtBejegyzesek, ujBejegyzes, swapKedvenc, search, setSearch, szures, setSzures } =
@@ -29,24 +30,21 @@ export default function App() {
           placeholder="Keresés..."
         ></TextInput>
       </View>
-      <Pressable
+      <Gomb
         onPress={() => setSzures('all')}
         style={({ pressed }) => [styles.button, pressed && styles.buttonpressed]}
-      >
-        <Text style={styles.buttontext}>{szures === 'all' ? `> ${szuresTitles[0]} <` : szuresTitles[0]}</Text>
-      </Pressable>
-      <Pressable
+        cim={szures === 'all' ? `> ${szuresTitles[0]} <` : szuresTitles[0]}
+      />
+      <Gomb
         onPress={() => setSzures('kedvenc')}
         style={({ pressed }) => [styles.button, pressed && styles.buttonpressed]}
-      >
-        <Text style={styles.buttontext}>{szures === 'kedvenc' ? `> ${szuresTitles[1]} <` : szuresTitles[1]}</Text>
-      </Pressable>
-      <Pressable
+        cim={szures === 'kedvenc' ? `> ${szuresTitles[1]} <` : szuresTitles[1]}
+      />
+      <Gomb
         onPress={() => setSzures('nem-kedvenc')}
         style={({ pressed }) => [styles.button, pressed && styles.buttonpressed]}
-      >
-        <Text style={styles.buttontext}>{szures === 'nem-kedvenc' ? `> ${szuresTitles[2]} <` : szuresTitles[2]}</Text>
-      </Pressable>
+        cim={szures === 'nem-kedvenc' ? `> ${szuresTitles[2]} <` : szuresTitles[2]}
+      />
 
       <View style={styles.stats}>
         <Text style={styles.leftstat}>Bejegyzések: {bejegyzesek.length}</Text>
@@ -65,16 +63,15 @@ export default function App() {
         onChangeText={setUjBejegyzesHely}
         placeholder="Hely..."
       ></TextInput>
-      <Pressable
+      <Gomb
         onPress={() => {
           ujBejegyzes(ujBejegyzesCim, ujBejegyzesHely);
           setUjBejegyzesCim('');
           setUjBejegyzesHely('');
         }}
         style={({ pressed }) => [styles.button, pressed && styles.buttonpressed]}
-      >
-        <Text style={styles.buttontext}>Hozzáad</Text>
-      </Pressable>
+        cim={'Hozzáad'}
+      />
       {szurtBejegyzesek.map((bej, index) => (
         <Bejegyzes
           key={index}
