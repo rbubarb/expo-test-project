@@ -1,9 +1,18 @@
 import { View, Text, Pressable, StyleSheet } from 'react-native';
 import Gomb from './Gomb';
 
-export default function Bejegyzes({ index, cim, hely, leiras, kedvenc, swapKedvenc }) {
+export default function Bejegyzes({ index, cim, hely, leiras, kedvenc, swapKedvenc, url}) {
   return (
     <View style={[styles.card, kedvenc && styles.favourite]}>
+      {url && (
+        <Image
+          source={{uri: url}}
+          style={{width: '100%', height: 160}}
+          resizeMode='cover'
+        >
+          <Text>*</Text>
+        </Image>
+      )}
       <Text style={styles.title}>
         {cim} {'\n'}
         <Text style={styles.place}>Helyszín: {hely}</Text> {'\n'}
