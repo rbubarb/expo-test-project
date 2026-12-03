@@ -10,7 +10,7 @@ export default function Bejegyzes({ index, cim, hely, leiras, kedvenc, swapKedve
           style={{width: '100%', height: 160}}
           resizeMode='cover'
         >
-          <Text>*</Text>
+          <Text style={styles.star}>*</Text>
         </Image>
       )}
       <Text style={styles.title}>
@@ -73,4 +73,10 @@ const styles = StyleSheet.create({
   buttontext: {
     color: '#eee',
   },
+  star :{
+    position: absolute,
+    right: 0,
+    top: 0,
+    color: '#dfbe06'
+  }
 });
