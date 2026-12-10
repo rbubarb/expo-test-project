@@ -24,8 +24,9 @@ export default function App() {
   const {height, width} = useWindowDimensions();
 
   return (
-    <SafeAreaView style={styles.container}>
-      <SafeAreaProvider>
+    <SafeAreaProvider>
+      <SafeAreaView style={styles.container}>
+      
         <Text>Keresés:</Text>
         <View style={styles.searcharea}>
           <TextInput
@@ -78,7 +79,7 @@ export default function App() {
           cim={'Hozzáad'}
         />
         
-        <ScrollView style={[styles.bejview, (width >= 600) && {flexDirection: 'row', flexWrap: 'wrap'}]} contentContainerStyle={styles.contentContainer}>
+        <ScrollView style={[styles.bejview]} contentContainerStyle={[styles.contentContainer, (width >= 600) && {flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-start',}]}>
           {szurtBejegyzesek.map((bej, index) => (
             <Bejegyzes
               key={index}
@@ -95,9 +96,8 @@ export default function App() {
 
         
         <StatusBar style="auto" />
-      </SafeAreaProvider>
-      
-    </SafeAreaView>
+      </SafeAreaView>
+    </SafeAreaProvider>
   );
 }
 
@@ -109,7 +109,6 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   stats: {
-    flex: 1,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'flex-start',
@@ -151,12 +150,11 @@ const styles = StyleSheet.create({
     color: '#eee',
   },
   bejview: {
-    flex: 1, 
-    flexGrow: 10,
-    height: '100%',
+    
   },
   contentContainer: {
     paddingVertical: 16,
     gap: 16,
+    width: '100%',
   }
 });

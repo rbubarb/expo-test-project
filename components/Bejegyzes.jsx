@@ -57,7 +57,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   cardthinner: {
-    width: '100%'
+    flex: 0,
+    width: '48%'
   },
   cardinner: {
     flex: 1,
